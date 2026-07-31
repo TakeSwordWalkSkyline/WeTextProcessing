@@ -117,7 +117,7 @@ class Cardinal(Processor):
         # 负的xxx 1.11, 1.01
         number = sign.ques + number + (dot + digits.plus).ques
         # 五六万 => 5~6万，三五千 => 3000~5000，六七百 => 600~700，三四十 => 30~40, 三四十亿 => 30~40亿
-        number |= special_tilde
+        # number |= special_tilde # 不让special tilde生效, 否则 一二会变成 1~2
         # 十七八 => 17-8, 四十五六 => 45-6, 三百七八十 => 370-80, 四十五六万 => 45-6万, 一万六七 => 16000-7000
         _special_dash = cross("十", "1") + special_dash
         _special_dash |= digit + delete("十") + special_dash
@@ -146,7 +146,9 @@ class Cardinal(Processor):
         number_exclude_0_to_9 |= special_tilde
         number_exclude_0_to_9 |= add_weight(_special_dash, -0.1)
 
-        self.number_exclude_0_to_9 = (sign.ques + number_exclude_0_to_9).optimize()
+        self.number_exclude_0_to_9 = (
+            (sign.ques + number_exclude_0_to_9) #| (sign + digits) | (digits) # 原始number_exclude_0_to_9 不包含单个数字 0-9, 加上 | (digits)是为了支持单个数字 0-9, 如果最外层inverse_nomalizer.py enbale_0_to_9传True 就可以不用增加这两条文法，单个数字0-9也可以生效
+        ).optimize()
 
         # 3. 特殊格式的数字
         # "N个X" repeat pattern for digit sequences, e.g. 四个八 => 8888

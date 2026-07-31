@@ -39,6 +39,20 @@ const std::unordered_map<std::string, std::vector<std::string>> JA_TN_ORDERS = {
 const std::unordered_map<std::string, std::vector<std::string>> EN_TN_ORDERS = {
     {"date", {"preserve_order", "text", "day", "month", "year"}},
     {"money", {"integer_part", "fractional_part", "quantity", "currency_maj"}}};
+const std::unordered_map<std::string, std::vector<std::string>> EN_ITN_ORDERS = {
+    {"cardinal", {"negative", "integer"}},
+    {"ordinal", {"integer"}},
+    {"decimal", {"negative", "integer_part", "fractional_part", "quantity"}},
+    {"date", {"day", "month", "year", "preserve_order"}},
+    {"time", {"hour", "minute", "noon", "zone"}},
+    {"measure", {"value", "units"}},
+    {"money", {"currency", "value", "decimal", "quantity"}},
+    {"telephone", {"country_code", "number_part"}},
+    {"electronic", {"username", "domain"}},
+    {"whitelist", {"value"}},
+    {"word", {"value"}},
+    {"punctuation", {"value"}},
+    {"char", {"value"}}};
 const std::unordered_map<std::string, std::vector<std::string>> ZH_ITN_ORDERS =
     {{"date", {"year", "month", "day"}},
      {"fraction", {"sign", "numerator", "denominator"}},
@@ -53,6 +67,8 @@ TokenParser::TokenParser(ParseType type) {
     orders_ = ZH_ITN_ORDERS;
   } else if (type == ParseType::kEN_TN) {
     orders_ = EN_TN_ORDERS;
+  } else if (type == ParseType::kEN_ITN) {
+    orders_ = EN_ITN_ORDERS;
   } else if (type == ParseType::kJA_TN) {
     orders_ = JA_TN_ORDERS;
   } else {
@@ -68,7 +84,7 @@ void TokenParser::Load(const std::string& input) {
 }
 
 bool TokenParser::Read() {
-  if (index_ < text_.size() - 1) {
+  if (index_ < static_cast<int>(text_.size()) - 1) {
     index_ += 1;
     ch_ = text_[index_];
     return true;

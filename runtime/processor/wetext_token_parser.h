@@ -31,6 +31,8 @@ extern const std::unordered_map<std::string, std::vector<std::string>>
     ZH_ITN_ORDERS;
 extern const std::unordered_map<std::string, std::vector<std::string>>
     EN_TN_ORDERS;
+extern const std::unordered_map<std::string, std::vector<std::string>>
+    EN_ITN_ORDERS;
 
 struct Token {
   std::string name;
