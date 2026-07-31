@@ -42,11 +42,14 @@ class Ordinal(Processor):
 
     def build_verbalizer(self):
         integer = delete("integer:") + self.DELETE_SPACE + delete('"') + self.NOT_QUOTE.plus + delete('"')
-        # 1 => 1st, 2 => 2nd, 3 => 3rd, 11 => 11th, 12 => 12th, 13 => 13th, rest => Xth
-        ordinal_suffix = (
-            cross("11", "11th") | cross("12", "12th") | cross("13", "13th")
-            | cross("1", "1st") | cross("2", "2nd") | cross("3", "3rd")
-            | insert("th", weight=0.01)
-        )
-        graph = integer @ pynini.cdrewrite(ordinal_suffix, "", "[EOS]", self.VSIGMA)
-        self.verbalizer = self.delete_tokens(graph)
+#         # 1 => 1st, 2 => 2nd, 3 => 3rd, 11 => 11th, 12 => 12th, 13 => 13th, rest => Xth
+#         ordinal_suffix = (
+#             cross("11", "11th") | cross("12", "12th") | cross("13", "13th")
+#             | cross("1", "1st") | cross("2", "2nd") | cross("3", "3rd")
+#             | insert("th", weight=0.01)
+#         )
+#         graph = integer @ pynini.cdrewrite(ordinal_suffix, "", "[EOS]", self.VSIGMA)
+#         self.verbalizer = self.delete_tokens(graph)
+
+        # Keep ordinals as plain integers: "first" => "1".
+        self.verbalizer = self.delete_tokens(integer)
