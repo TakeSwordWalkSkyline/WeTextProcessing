@@ -116,10 +116,12 @@ class Cardinal(Processor):
         self.graph_no_exception = graph
 
         # exclude 0-12 from cardinal tagger (they stay as words)
-        from itn.english.rules.time import _num_to_word
-        exception_labels = ["zero"] + [_num_to_word(x) for x in range(1, 13)]
-        exception = union(*exception_labels).optimize()
-        graph_with_exception = (difference(self.VSIGMA, exception) @ graph).optimize()
+        # from itn.english.rules.time import _num_to_word
+        # exception_labels = ["zero"] + [_num_to_word(x) for x in range(1, 13)]
+        # exception = union(*exception_labels).optimize()
+        # graph_with_exception = (difference(self.VSIGMA, exception) @ graph).optimize()
+        # 119-122 行被注释掉替换成下面一行代码, 上面四行代码的作用是将数字0-12在原图里面剔除掉不进行转换, 现在改成支持转换,故不再剔除直接使用原图graph
+        graph_with_exception = graph
 
         minus = delete("minus") | delete("negative")
         optional_minus = closure(insert('negative: "-" ') + minus + ds, 0, 1)
